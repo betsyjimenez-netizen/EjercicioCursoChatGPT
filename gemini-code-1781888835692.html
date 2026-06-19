@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Terraza Tricolor - Apoyo a la Selección</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Paleta de colores extraída directamente de Gemini_Generated_Image_lt37qllt37qllt37_3.png */
+        :root {
+            --verde-seleccion: #006847;
+            --rojo-letras: #CE1126;
+            --azul-talavera: #002f6c;
+            --oro-piramide: #dfb15b;
+            --fondo-arena: #f9f6f0;
+            --blanco: #ffffff;
+            --texto-oscuro: #1c1c1c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--fondo-arena);
+            color: var(--texto-oscuro);
+            scroll-behavior: smooth;
+        }
+
+        /* NAVBAR Y LOGO */
+        header {
+            background-color: var(--azul-talavera);
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid var(--oro-piramide);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Llamado e integración del Logo */
+        .site-logo {
+            height: 85px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .site-logo:hover {
+            transform: scale(1.05);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--oro-piramide);
+        }
+
+        /* HERO SECTION */
+        .hero-section {
+            background: linear-gradient(rgba(0, 104, 47, 0.75), rgba(0, 47, 108, 0.8)), 
+                        url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+            height: 55vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--blanco);
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-main {
+            background-color: var(--rojo-letras);
+            color: var(--blanco);
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 25px;
+            border: 2px solid var(--oro-piramide);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn-main:hover {
+            background-color: #a00d1d;
+            transform: translateY(-2px);
+        }
+
+        /* SECCIÓN PROMOCIONES CAMISETA */
+        .promo-section {
+            padding: 60px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .promo-header h2 {
+            font-size: 2.5rem;
+            color: var(--verde-seleccion);
+            margin-bottom: 10px;
+        }
+
+        .promo-header p {
+            color: #555;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .promo-cards-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .promo-card {
+            background-color: var(--blanco);
+            padding: 35px 25px;
+            border-radius: 12px;
+            width: 320px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            position: relative;
+            border-top: 5px solid var(--verde-seleccion);
+        }
+
+        .promo-card.premium {
+            border-top: 5px solid var(--rojo-letras);
+            background-color: #fffdf9;
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--azul-talavera);
+            color: var(--blanco);
+            padding: 4px 14px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .badge.gold {
+            background-color: var(--oro-piramide);
+            color: var(--azul-talavera);
+        }
+
+        .promo-card h3 {
+            margin: 15px 0 10px;
+            color: var(--azul-talavera);
+        }
+
+        .promo-card p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #444;
+        }
+
+        /* MENÚ FUTBOLERO */
+        .menu-section {
+            padding: 60px 20px;
+            background-color: var(--blanco);
+        }
+
+        .menu-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--azul-talavera);
+        }
+
+        .menu-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-item {
+            background: var(--fondo-arena);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .menu-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            border-bottom: 4px solid var(--oro-piramide);
+        }
+
+        .menu-info {
+            padding: 20px;
+        }
+
+        .menu-info h3 {
+            color: var(--verde-seleccion);
+            margin-bottom: 8px;
+        }
+
+        .menu-info p {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .price {
+            font-weight: 700;
+            color: var(--rojo-letras);
+            font-size: 1.1rem;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--texto-oscuro);
+            color: #888;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 15px;
+            }
+            nav ul {
+                margin-top: 15px;
+            }
+            .hero-content h1 {
+                font-size: 2.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABECERA CON LOGOTIPO -->
+    <header>
+        <div class="logo-container">
+            <img src="Gemini_Generated_Image_lt37qllt37qllt37_3.png" alt="Logotipo Oficial Selección Mexicana Cholula" class="site-logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#promos">Promoción Camiseta</a></li>
+                <li><a href="#menu">Menú Futbolero</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN HERO -->
+    <section id="inicio" class="hero-section">
+        <div class="hero-content">
+            <h1>¡VAMOS MÉXICO!</h1>
+            <p>El punto de encuentro en Cholula para vibrar con cada gol de la Selección Mexicana.</p>
+            <a href="#promos" class="btn-main">Ver Promociones</a>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PROMOCIÓN CAMISETA -->
+    <section id="promos" class="promo-section">
+        <div class="promo-header">
+            <h2>¡Ponte la Verde y Ahorra!</h2>
+            <p>Trae puesta la camiseta de la Selección Mexicana durante los días de partido y activa estos beneficios directos en barra y cocina.</p>
+        </div>
+        
+        <div class="promo-cards-container">
+            <!-- Promo 1 -->
+            <div class="promo-card">
+                <span class="badge">Bebidas</span>
+                <h3>El Tarro Talavera</h3>
+                <p>Al portar tu playera oficial, tu primera cerveza de barril o agua de sabor tradicional es <strong>completamente gratis</strong> en la compra de cualquier platillo fuerte.</p>
+            </div>
+            
+            <!-- Promo 2 -->
+            <div class="promo-card premium">
+                <span class="badge gold">Comida</span>
+                <h3>Paquete "La Pirámide"</h3>
+                <p>Obtén un <strong>15% de descuento</strong> en nuestra orden de Cemitas Futboleras o Tacos al Pastor si vienes bien uniformado apoyando al Tri.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENÚ FUTBOLERO -->
+    <section id="menu" class="menu-section">
+        <h2>El Menú Futbolero</h2>
+        <p class="menu-subtitle">Sabor poblano y pasión nacional en cada bocado</p>
+
+        <div class="menu-grid">
+            <div class="menu-item">
+                <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="menu-info">
+                    <h3>Cemita Mundialista</h3>
+                    <p>Crujiente pan local con milanesa, quesillo fresco, aguacate y el toque tradicional de Cholula.</p>
+                    <span class="price">$115 MXN</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="menu-info">
+                    <h3>Tacos Tricolor (3 pzas)</h3>
+                    <p>Carne asada sazonada acompañados de cebollitas asadas y salsas artesanales verde, blanca y roja.</p>
+                    <span class="price">$90 MXN</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="menu-info">
+                    <h3>Cóctel Azul Talavera</h3>
+                    <p>Refrescante mezcla de destilado nacional, cítricos y un toque azul brillante que rinde homenaje a nuestras artesanías.</p>
+                    <span class="price">$85 MXN</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>&copy; 2026 Cholula, Puebla — Pasión, Fútbol y Tradición. Apoyando incondicionalmente a la Selección.</p>
+    </footer>
+
+</body>
+</html>
